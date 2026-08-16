@@ -1,0 +1,405 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Space+Mono:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cream:#F8F5F0;--ink:#111010;--ink2:#2A2A2A;--rust:#B03D0A;
+  --sage:#263D34;--gold:#C49A3C;--neon:#A8EE3A;--purple:#160826;
+  --pale:#FDFBF8;--mid:#6B6B6B;--light:#C0BAB2;--border:#0D0D0D1A;
+  --display:'Bebas Neue',sans-serif;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'Space Mono',monospace;
+}
+.port{background:var(--cream);color:var(--ink);font-family:var(--serif);}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;background:var(--ink);flex-wrap:wrap;gap:0.75rem;}
+.nav-id{font-family:var(--mono);font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);}
+.nav-links{display:flex;gap:1.4rem;list-style:none;flex-wrap:wrap;}
+.nav-links button{font-family:var(--mono);font-size:8.5px;letter-spacing:0.14em;text-transform:uppercase;color:#ffffff66;background:none;border:none;cursor:pointer;padding:0;transition:color 0.2s;}
+.nav-links button:hover{color:#fff;}
+.nav-links button.kn{color:var(--neon);opacity:0.85;}
+.nav-links button.active{color:#fff;border-bottom:1px solid #fff;}
+.nav-links button.kn.active{color:var(--neon);opacity:1;border-bottom:1px solid var(--neon);}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1px 1fr;min-height:340px;border-bottom:1px solid var(--border);}
+.hero-left{padding:3.5rem 3rem 3rem;display:flex;flex-direction:column;justify-content:flex-end;}
+.hero-div{background:var(--border);}
+.hero-right{padding:3.5rem 3rem 3rem;display:flex;flex-direction:column;justify-content:space-between;}
+.hero-over{font-family:var(--mono);font-size:8.5px;letter-spacing:0.25em;text-transform:uppercase;color:var(--mid);margin-bottom:1rem;}
+.hero-name{font-family:var(--display);font-size:clamp(3rem,8vw,5.5rem);line-height:0.86;color:var(--ink);}
+.hero-name .acc{color:var(--rust);}
+.hero-tagline{font-family:var(--serif);font-size:1.05rem;font-style:italic;font-weight:300;color:var(--mid);margin-top:1.4rem;line-height:1.7;}
+.disc-over{font-family:var(--mono);font-size:8.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--mid);margin-bottom:1.2rem;}
+.disc-list{display:flex;flex-direction:column;}
+.disc-item{display:flex;align-items:baseline;gap:0.75rem;padding:0.7rem 0;border-bottom:0.5px solid var(--border);}
+.disc-item:last-child{border-bottom:none;}
+.disc-n{font-family:var(--mono);font-size:8.5px;color:var(--light);width:18px;flex-shrink:0;}
+.disc-name{font-family:var(--serif);font-size:1.15rem;font-weight:600;letter-spacing:-0.01em;color:var(--ink);}
+.disc-sub{font-family:var(--mono);font-size:8px;color:var(--mid);margin-left:auto;letter-spacing:0.08em;text-transform:uppercase;}
+.disc-item.kd .disc-name{color:var(--rust);}
+
+/* BIO — sempre visibile sotto hero */
+.bio-inner{padding:3rem 2.5rem;border-bottom:1px solid var(--border);}
+.bio-intro{font-family:var(--serif);font-size:1.35rem;font-weight:300;font-style:italic;line-height:1.65;color:var(--ink);margin-bottom:2rem;padding-bottom:2rem;border-bottom:0.5px solid var(--border);}
+.bio-intro strong{font-weight:600;font-style:normal;}
+.bio-intro .rust{color:var(--rust);}
+.bio-grid{display:grid;grid-template-columns:2fr 1fr;gap:2.5rem;}
+.bio-body{font-family:var(--serif);font-size:1rem;line-height:1.85;color:var(--ink2);}
+.bio-body p+p{margin-top:1rem;}
+.bio-aside{display:flex;flex-direction:column;gap:1.4rem;}
+.bak{font-family:var(--mono);font-size:7.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--light);margin-bottom:0.3rem;}
+.bav{font-family:var(--serif);font-size:0.95rem;font-weight:600;color:var(--ink);line-height:1.5;}
+.bav2{font-family:var(--mono);font-size:8px;color:var(--mid);margin-top:2px;line-height:1.65;}
+
+/* MENU SEZIONI */
+.section-menu{border-bottom:1px solid var(--border);}
+.section-menu-inner{display:flex;align-items:stretch;flex-wrap:wrap;}
+.sec-btn{
+  flex:1;min-width:120px;
+  display:flex;flex-direction:column;gap:0.3rem;
+  padding:1.25rem 1.5rem;
+  background:none;border:none;border-right:0.5px solid var(--border);
+  cursor:pointer;text-align:left;transition:background 0.15s;
+  font-family:var(--serif);
+}
+.sec-btn:last-child{border-right:none;}
+.sec-btn:hover{background:#0D0D0D06;}
+.sec-btn.active{background:var(--ink);}
+.sec-btn.active .sec-num{color:#ffffff33;}
+.sec-btn.active .sec-name{color:#fff;}
+.sec-btn.active .sec-arr{color:var(--gold);}
+.sec-btn.kangoo-btn.active{background:var(--purple);}
+.sec-btn.kangoo-btn.active .sec-name{color:var(--neon);}
+.sec-num{font-family:var(--mono);font-size:8px;color:var(--light);letter-spacing:0.1em;}
+.sec-name{font-size:1rem;font-weight:600;color:var(--ink);line-height:1;}
+.sec-arr{font-family:var(--mono);font-size:10px;color:var(--light);margin-top:auto;}
+
+/* PANNELLI */
+.panel{display:none;border-bottom:1px solid var(--border);}
+.panel.open{display:block;}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);}
+.card{border-right:0.5px solid var(--border);border-bottom:0.5px solid var(--border);display:flex;flex-direction:column;}
+.cards-grid .card:nth-child(3n){border-right:none;}
+.card-img{width:100%;aspect-ratio:16/9;background:var(--pale);display:flex;align-items:center;justify-content:center;border-bottom:0.5px solid var(--border);}
+.card-img-ph{display:flex;flex-direction:column;align-items:center;gap:0.35rem;}
+.card-img-ico{font-size:1.2rem;opacity:0.15;}
+.card-img-lbl{font-family:var(--mono);font-size:7.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--light);}
+.card-body{padding:1.1rem 1.25rem 0.9rem;flex:1;display:flex;flex-direction:column;gap:0.35rem;}
+.card-year{font-family:var(--mono);font-size:8px;color:var(--light);letter-spacing:0.1em;}
+.card-title{font-family:var(--serif);font-size:1.05rem;font-weight:600;line-height:1.2;}
+.card-title em{font-weight:300;font-style:italic;}
+.card-comp{font-family:var(--mono);font-size:8.5px;color:var(--mid);line-height:1.55;margin-top:0.1rem;}
+.card-desc{font-family:var(--serif);font-size:0.88rem;font-style:italic;color:#888;line-height:1.55;margin-top:0.3rem;flex:1;}
+.card-footer{display:flex;gap:0.5rem;padding:0.6rem 1.25rem;border-top:0.5px solid var(--border);flex-wrap:wrap;}
+.card-link{font-family:var(--mono);font-size:7.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--light);padding:3px 8px;border:0.5px solid var(--border);border-radius:1px;text-decoration:none;transition:all 0.15s;}
+.card-link:hover{color:var(--ink);border-color:var(--ink);}
+.card-link.ph{opacity:0.35;pointer-events:none;}
+
+/* SH */
+.sh{display:flex;align-items:center;gap:1rem;padding:1.25rem 2.5rem 0.75rem;}
+.sl{font-family:var(--mono);font-size:8.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--mid);white-space:nowrap;}
+.sr-line{flex:1;height:0.5px;background:var(--border);}
+.sn{font-family:var(--mono);font-size:8.5px;color:var(--light);}
+
+/* KANGOO PANEL */
+.kangoo-wrap{background:var(--purple);}
+.kh{display:flex;align-items:center;gap:1rem;padding:1.25rem 2.5rem 0.75rem;}
+.khl{font-family:var(--mono);font-size:8.5px;letter-spacing:0.22em;text-transform:uppercase;color:#ffffff33;white-space:nowrap;}
+.khr{flex:1;height:0.5px;background:#ffffff18;}
+.khn{font-family:var(--mono);font-size:8.5px;color:#ffffff22;}
+.khero{display:grid;grid-template-columns:1fr 1.6fr;min-height:180px;}
+.kid{padding:2.5rem;display:flex;flex-direction:column;justify-content:center;border-right:0.5px solid #ffffff0F;}
+.kaka{font-family:var(--mono);font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:#ffffff44;margin-bottom:0.5rem;}
+.kname{font-family:var(--display);font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.88;color:var(--neon);letter-spacing:0.04em;}
+.ksub{font-family:var(--serif);font-size:0.92rem;font-style:italic;font-weight:300;color:#ffffff55;margin-top:0.8rem;line-height:1.65;}
+.kskills{padding:2.5rem;display:flex;flex-direction:column;justify-content:center;}
+.ksk{display:flex;align-items:baseline;gap:1rem;padding:0.6rem 0;border-bottom:0.5px solid #ffffff0A;}
+.ksk:last-child{border-bottom:none;}
+.kskd{width:4px;height:4px;border-radius:50%;background:var(--neon);flex-shrink:0;margin-bottom:2px;}
+.kskn{font-family:var(--serif);font-size:0.98rem;font-weight:600;color:#fff;}
+.kskdt{font-family:var(--mono);font-size:8px;color:#ffffff44;margin-left:auto;}
+
+/* EVENTI */
+.ev-row{display:grid;grid-template-columns:40px 1fr auto;align-items:start;gap:1.5rem;padding:1.25rem 2.5rem;border-bottom:0.5px solid var(--border);transition:background 0.15s;}
+.ev-row:last-child{border-bottom:none;}
+.ev-row:hover{background:#0D0D0D04;}
+.ev-year{font-family:var(--mono);font-size:8.5px;color:var(--light);padding-top:3px;}
+.ev-title{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--ink);line-height:1.2;}
+.ev-desc{font-family:var(--mono);font-size:8.5px;color:var(--mid);margin-top:4px;line-height:1.65;}
+.ev-tag{font-family:var(--mono);font-size:7.5px;letter-spacing:0.1em;text-transform:uppercase;padding:2px 7px;border-radius:1px;flex-shrink:0;align-self:start;margin-top:2px;}
+.tag-fest{background:var(--sage);color:#C5DDD5;}
+.tag-op{background:var(--ink2);color:#E0E0E0;}
+.tag-film{background:var(--rust);color:#FFE0D5;}
+.tag-org{background:var(--gold);color:#3A2500;}
+
+/* TOOLS */
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);}
+.tc{padding:1.5rem;border-right:0.5px solid var(--border);}
+.tc:last-child{border-right:none;}
+.ta{font-family:var(--mono);font-size:7.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--light);margin-bottom:0.5rem;}
+.tn{font-family:var(--display);font-size:1.3rem;letter-spacing:0.02em;line-height:1;margin-bottom:0.5rem;}
+.ts{font-family:var(--mono);font-size:8.5px;color:var(--mid);line-height:1.8;}
+.td2{display:inline-block;width:4px;height:4px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+.tdiv{margin:0.65rem 0;border:none;border-top:0.5px solid var(--border);}
+.ts2{font-family:var(--mono);font-size:8px;color:var(--light);line-height:1.75;}
+.tsl{font-family:var(--mono);font-size:7px;letter-spacing:0.15em;text-transform:uppercase;color:var(--light);opacity:0.6;margin-bottom:0.2rem;}
+
+/* CONTATTI */
+.contact-wrap{display:grid;grid-template-columns:1fr 1px 1fr;}
+.cdiv{background:var(--border);}
+.contact-left{padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:flex-end;}
+.cta-big{font-family:var(--display);font-size:clamp(2.5rem,5vw,4rem);line-height:0.88;color:var(--ink);}
+.cta-sub{font-family:var(--mono);font-size:8.5px;color:var(--mid);margin-top:0.9rem;line-height:1.7;}
+.contact-right{padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:center;gap:0.9rem;}
+.clink{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;border:0.5px solid var(--border);background:var(--pale);text-decoration:none;color:inherit;transition:all 0.15s;}
+.clink:hover{background:var(--ink);border-color:var(--ink);}
+.clink:hover .clbl{color:var(--gold);}
+.clink:hover .cval,.clink:hover .carr{color:#ffffff88;}
+.clbl{font-family:var(--mono);font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--light);transition:color 0.15s;}
+.cval{font-family:var(--serif);font-size:0.98rem;font-weight:600;flex:1;transition:color 0.15s;}
+.carr{font-family:var(--mono);font-size:11px;color:var(--light);transition:color 0.15s;}
+
+/* FOOTER */
+.foot{background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;flex-wrap:wrap;gap:0.5rem;}
+.ft{font-family:var(--mono);font-size:7.5px;color:#ffffff33;letter-spacing:0.1em;text-transform:uppercase;}
+.ft span{color:var(--gold);}
+.ft .fn{color:var(--neon);}
+</style>
+
+<div class="port">
+
+<nav>
+  <div class="nav-id">Lorenzo Semeraro — portfolio</div>
+  <ul class="nav-links">
+    <li><button onclick="togglePanel('composizioni',this)">composizioni</button></li>
+    <li><button onclick="togglePanel('arrangiamenti',this)">arrangiamenti</button></li>
+    <li><button onclick="togglePanel('attivita',this)">attività</button></li>
+    <li><button onclick="togglePanel('kangoo',this)" class="kn">kangoo</button></li>
+    <li><button onclick="togglePanel('strumenti',this)">strumenti</button></li>
+    <li><button onclick="togglePanel('contatti',this)">contatti</button></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-over">Compositore · Contrabbassista · Copista — Taranto</div>
+    <div class="hero-name">LORENZO<br><span class="acc">SEMERARO</span></div>
+    <p class="hero-tagline">Magistrale in Composizione e Contrabbasso.<br>Tra suono scritto e suono eseguito.</p>
+  </div>
+  <div class="hero-div"></div>
+  <div class="hero-right">
+    <div class="disc-over">Discipline</div>
+    <div class="disc-list">
+      <div class="disc-item"><span class="disc-n">01</span><span class="disc-name">Composizione</span><span class="disc-sub">Magistrale</span></div>
+      <div class="disc-item"><span class="disc-n">02</span><span class="disc-name">Contrabbasso</span><span class="disc-sub">Magistrale</span></div>
+      <div class="disc-item"><span class="disc-n">03</span><span class="disc-name">Copisteria</span><span class="disc-sub">Impaginazione</span></div>
+      <div class="disc-item"><span class="disc-n">04</span><span class="disc-name">Grafica</span><span class="disc-sub">Autodidatta</span></div>
+      <div class="disc-item kd"><span class="disc-n">05</span><span class="disc-name">Kangoo</span><span class="disc-sub">Prod. / Arr. Pop</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- BIO SEMPRE VISIBILE -->
+<div class="bio-inner">
+  <p class="bio-intro">
+    Lorenzo Semeraro è <strong>compositore e contrabbassista</strong>, iscritto al biennio di magistrale in entrambe le discipline presso il <strong>Conservatorio di Taranto</strong>, dove studia da oltre dodici anni. La sua ricerca si colloca al <span class="rust">confine tra scrittura e prassi esecutiva</span> — una tensione che informa sia il lavoro compositivo sia l'approccio allo strumento.
+  </p>
+  <div class="bio-grid">
+    <div class="bio-body">
+      <p>Studia composizione con <em>Michele Pezzuto</em> e contrabbasso con <em>Andrea Pino</em>. Il percorso formativo si è sviluppato in parallelo nelle due discipline, con una costante attenzione al rapporto tra notazione, timbro e spazio sonoro.</p>
+      <p>Si occupa di <em>copisteria e impaginazione musicale</em> con Finale e Dorico, con particolare cura per la leggibilità e l'estetica della partitura intesa come oggetto grafico. Parallelamente sviluppa una pratica nel <em>design visivo</em> — locandine, programmi di sala, identità di ensemble — con Affinity e InDesign, e sperimenta il visual generativo con TouchDesigner.</p>
+      <p>Come <em>Kangoo</em>, lavora nell'arrangiamento e nella produzione pop con Ableton, Logic Pro e Reaper — un secondo linguaggio che dialoga con la formazione accademica.</p>
+    </div>
+    <div class="bio-aside">
+      <div><div class="bak">Sede</div><div class="bav">Taranto, Italia</div></div>
+      <div><div class="bak">Docenti</div><div class="bav">Michele Pezzuto<br>Andrea Pino</div></div>
+      <div><div class="bak">Studi</div><div class="bav">Magistrale Composizione<br>Magistrale Contrabbasso</div></div>
+      <div><div class="bak">Notazione</div><div class="bav">Finale · Dorico</div><div class="bav2">anche Sibelius · MuseScore</div></div>
+      <div><div class="bak">Prod. pop — Kangoo</div><div class="bav">Ableton · Logic Pro · Reaper</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU SEZIONI -->
+<div class="section-menu">
+  <div class="section-menu-inner">
+    <button class="sec-btn" onclick="togglePanel('composizioni',null,this)">
+      <span class="sec-num">§ 01</span>
+      <span class="sec-name">Composizioni</span>
+      <span class="sec-arr">↓</span>
+    </button>
+    <button class="sec-btn" onclick="togglePanel('arrangiamenti',null,this)">
+      <span class="sec-num">§ 02</span>
+      <span class="sec-name">Arrangiamenti</span>
+      <span class="sec-arr">↓</span>
+    </button>
+    <button class="sec-btn kangoo-btn" onclick="togglePanel('kangoo',null,this)">
+      <span class="sec-num">§ 03</span>
+      <span class="sec-name">Kangoo</span>
+      <span class="sec-arr">↓</span>
+    </button>
+    <button class="sec-btn" onclick="togglePanel('attivita',null,this)">
+      <span class="sec-num">§ 04</span>
+      <span class="sec-name">Attività</span>
+      <span class="sec-arr">↓</span>
+    </button>
+    <button class="sec-btn" onclick="togglePanel('strumenti',null,this)">
+      <span class="sec-num">§ 05</span>
+      <span class="sec-name">Strumenti</span>
+      <span class="sec-arr">↓</span>
+    </button>
+    <button class="sec-btn" onclick="togglePanel('contatti',null,this)">
+      <span class="sec-num">§ 06</span>
+      <span class="sec-name">Contatti</span>
+      <span class="sec-arr">↓</span>
+    </button>
+  </div>
+</div>
+
+<!-- PANNELLI -->
+
+<div class="panel" id="panel-composizioni">
+  <div class="sh"><span class="sl">Composizioni</span><div class="sr-line"></div><span class="sn">§ 01</span></div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-img"><div class="card-img-ph"><div class="card-img-ico">♩</div><div class="card-img-lbl">Aggiungi immagine</div></div></div>
+      <div class="card-body">
+        <div class="card-year">2025</div>
+        <div class="card-title"><em>Sussurabant Voces</em></div>
+        <div class="card-comp">Violoncello, Vibrafono e Pianoforte</div>
+        <div class="card-desc">Armonia empatica — dialogo timbrico tra tre voci dalla natura radicalmente diversa.</div>
+      </div>
+      <div class="card-footer"><span class="card-link ph">↗ Partitura</span><span class="card-link ph">▶ Ascolta</span></div>
+    </div>
+    <div class="card">
+      <div class="card-img"><div class="card-img-ph"><div class="card-img-ico">♩</div><div class="card-img-lbl">Aggiungi immagine</div></div></div>
+      <div class="card-body">
+        <div class="card-year">2024</div>
+        <div class="card-title">Clama</div>
+        <div class="card-comp">Marimba (2 esecutori), Contrabbasso e Sassofono tenore</div>
+        <div class="card-desc">Aggiungi una descrizione.</div>
+      </div>
+      <div class="card-footer"><span class="card-link ph">↗ Partitura</span><span class="card-link ph">▶ Ascolta</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-arrangiamenti">
+  <div class="sh"><span class="sl">Arrangiamenti</span><div class="sr-line"></div><span class="sn">§ 02</span></div>
+  <div class="cards-grid">
+    <div class="card"><div class="card-img"><div class="card-img-ph"><div class="card-img-ico">♩</div><div class="card-img-lbl">Aggiungi immagine</div></div></div><div class="card-body"><div class="card-year">2026</div><div class="card-title"><em>La Cenerentola</em> — Overture <span style="font-weight:300;font-size:.85rem">/ Rossini</span></div><div class="card-comp">Quintetto di flauti e percussioni</div></div><div class="card-footer"><span class="card-link ph">↗ Partitura</span></div></div>
+    <div class="card"><div class="card-img"><div class="card-img-ph"><div class="card-img-ico">♩</div><div class="card-img-lbl">Aggiungi immagine</div></div></div><div class="card-body"><div class="card-year">2025</div><div class="card-title"><em>La Cenerentola</em> — Overture <span style="font-weight:300;font-size:.85rem">/ Rossini</span></div><div class="card-comp">Orchestra di fiati</div></div><div class="card-footer"><span class="card-link ph">↗ Partitura</span></div></div>
+    <div class="card"><div class="card-img"><div class="card-img-ph"><div class="card-img-ico">♩</div><div class="card-img-lbl">Aggiungi immagine</div></div></div><div class="card-body"><div class="card-year">2026</div><div class="card-title"><em>The Little Shepherd</em> <span style="font-weight:300;font-size:.85rem">/ Debussy</span></div><div class="card-comp">Orchestra di fiati completa</div></div><div class="card-footer"><span class="card-link ph">↗ Partitura</span></div></div>
+    <div class="card"><div class="card-img"><div class="card-img-ph"><div class="card-img-ico">♩</div><div class="card-img-lbl">Aggiungi immagine</div></div></div><div class="card-body"><div class="card-year">2026</div><div class="card-title"><em>Guitar Tango Suite</em> <span style="font-weight:300;font-size:.85rem">/ Piazzolla</span></div><div class="card-comp">Flauto, Violino, Violoncello e Pianoforte</div></div><div class="card-footer"><span class="card-link ph">↗ Partitura</span></div></div>
+    <div class="card"><div class="card-img"><div class="card-img-ph"><div class="card-img-ico">♩</div><div class="card-img-lbl">Aggiungi immagine</div></div></div><div class="card-body"><div class="card-year">2026</div><div class="card-title"><em>Staccato</em>, Mikrokosmos V <span style="font-weight:300;font-size:.85rem">/ Bartók</span></div><div class="card-comp">Orchestra</div></div><div class="card-footer"><span class="card-link ph">↗ Partitura</span></div></div>
+    <div class="card"><div class="card-img"><div class="card-img-ph"><div class="card-img-ico">♩</div><div class="card-img-lbl">Aggiungi immagine</div></div></div><div class="card-body"><div class="card-year">2026</div><div class="card-title"><em>Sonata per Organo in Fa maggiore</em> <span style="font-weight:300;font-size:.85rem">/ Pergolesi</span></div><div class="card-comp">Orchestra</div></div><div class="card-footer"><span class="card-link ph">↗ Partitura</span></div></div>
+  </div>
+</div>
+
+<div class="panel" id="panel-kangoo">
+  <div class="kangoo-wrap">
+    <div class="kh"><span class="khl">Arrangiamento & produzione pop</span><div class="khr"></div><span class="khn">§ 03</span></div>
+    <div class="khero">
+      <div class="kid">
+        <div class="kaka">aka</div>
+        <div class="kname">KANGOO</div>
+        <p class="ksub">Arrangiamento, produzione e sound design per musica pop e contemporanea.</p>
+      </div>
+      <div class="kskills">
+        <div class="ksk"><div class="kskd"></div><span class="kskn">Arrangiamento</span><span class="kskdt">Strumenti · Archi · Fiati</span></div>
+        <div class="ksk"><div class="kskd"></div><span class="kskn">Produzione</span><span class="kskdt">Ableton · Logic Pro · Reaper</span></div>
+        <div class="ksk"><div class="kskd"></div><span class="kskn">Sound design</span><span class="kskdt">Synth · Texture · Layering</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-attivita">
+  <div class="sh"><span class="sl">Attività e collaborazioni</span><div class="sr-line"></div><span class="sn">§ 04</span></div>
+  <div class="ev-row"><span class="ev-year">2024</span><div><div class="ev-title">Centenario SIMC — Paisiello Festival</div><div class="ev-desc">Partecipazione come compositore all'edizione del centenario della Società Italiana di Musica Contemporanea, nell'ambito del Paisiello Festival.</div></div><span class="ev-tag tag-fest">Festival</span></div>
+  <div class="ev-row"><span class="ev-year">—</span><div><div class="ev-title"><em>Il Paese dei Ciechi</em></div><div class="ev-desc">Opera collettiva della classe di composizione. Cura della parte tipografica e impaginazione della partitura; contributo compositivo a più sezioni dell'opera.</div></div><span class="ev-tag tag-op">Opera</span></div>
+  <div class="ev-row"><span class="ev-year">—</span><div><div class="ev-title">Laurea con orchestra — progetto organizzativo</div><div class="ev-desc">Organizzazione e coordinamento della cerimonia di laurea di un collega con esecuzione orchestrale; supervisione logistica e cura editoriale dei materiali.</div></div><span class="ev-tag tag-org">Produzione</span></div>
+  <div class="ev-row"><span class="ev-year">—</span><div><div class="ev-title">Taglia Corto Film Fest — AWA</div><div class="ev-desc">Collaborazione alla parte sonora del cortometraggio presentato al festival, in qualità di compositore e sound designer, nell'ambito del progetto AWA.</div></div><span class="ev-tag tag-film">Cinema</span></div>
+</div>
+
+<div class="panel" id="panel-strumenti">
+  <div class="sh"><span class="sl">Strumenti e software</span><div class="sr-line"></div><span class="sn">§ 05</span></div>
+  <div class="tgrid">
+    <div class="tc"><div class="ta">Notazione</div><div class="tn" style="color:var(--rust)">Partitura</div><div class="ts"><span class="td2" style="background:var(--rust)"></span>Finale<br><span class="td2" style="background:var(--rust)"></span>Dorico</div><hr class="tdiv"><div class="tsl">anche</div><div class="ts2"><span class="td2" style="background:var(--light)"></span>Sibelius<br><span class="td2" style="background:var(--light)"></span>MuseScore</div></div>
+    <div class="tc"><div class="ta">Produzione pop</div><div class="tn" style="color:var(--neon)">DAW</div><div class="ts"><span class="td2" style="background:var(--neon)"></span>Ableton<br><span class="td2" style="background:var(--neon)"></span>Logic Pro<br><span class="td2" style="background:var(--neon)"></span>Reaper</div></div>
+    <div class="tc"><div class="ta">Grafica & visual</div><div class="tn" style="color:var(--gold)">Design</div><div class="ts"><span class="td2" style="background:var(--gold)"></span>Affinity Designer<br><span class="td2" style="background:var(--gold)"></span>Affinity Publisher<br><span class="td2" style="background:var(--gold)"></span>InDesign</div><hr class="tdiv"><div class="tsl">visual generativo</div><div class="ts2"><span class="td2" style="background:var(--light)"></span>TouchDesigner</div></div>
+    <div class="tc"><div class="ta">Composizione</div><div class="tn" style="color:var(--sage)">Scrittura</div><div class="ts"><span class="td2" style="background:var(--sage)"></span>Orchestrale<br><span class="td2" style="background:var(--sage)"></span>Camera<br><span class="td2" style="background:var(--sage)"></span>Solistica</div></div>
+  </div>
+</div>
+
+<div class="panel" id="panel-contatti">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <div class="cta-big">SCRIVIAMI<br>— PARLIAMO</div>
+      <p class="cta-sub">Per composizioni, copisteria, produzione,<br>grafica, visual generativo o collaborazioni.</p>
+    </div>
+    <div class="cdiv"></div>
+    <div class="contact-right">
+      <a class="clink" href="mailto:lorenzosem00@gmail.com"><div><div class="clbl">Email</div><div class="cval">lorenzosem00@gmail.com</div></div><span class="carr">↗</span></a>
+      <a class="clink" href="https://instagram.com/lollse0" target="_blank"><div><div class="clbl">Instagram</div><div class="cval">@lollse0</div></div><span class="carr">↗</span></a>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span class="ft"><span>Lorenzo Semeraro</span> — portfolio</span>
+  <span class="ft">composizioni · arrangiamenti · copisteria · grafica · <span class="fn">kangoo</span></span>
+  <span class="ft">© 2025</span>
+</footer>
+
+</div>
+
+<script>
+const panels = ['composizioni','arrangiamenti','kangoo','attivita','strumenti','contatti'];
+const secBtns = document.querySelectorAll('.sec-btn');
+const navBtns = document.querySelectorAll('.nav-links button');
+
+function togglePanel(id, navBtn, secBtn) {
+  const panel = document.getElementById('panel-' + id);
+  const isOpen = panel.classList.contains('open');
+
+  panels.forEach(p => {
+    document.getElementById('panel-' + p).classList.remove('open');
+  });
+  secBtns.forEach(b => {
+    b.classList.remove('active');
+    b.querySelector('.sec-arr').textContent = '↓';
+  });
+  navBtns.forEach(b => b.classList.remove('active'));
+
+  if (!isOpen) {
+    panel.classList.add('open');
+    if (secBtn) {
+      secBtn.classList.add('active');
+      secBtn.querySelector('.sec-arr').textContent = '↑';
+    }
+    if (navBtn) navBtn.classList.add('active');
+
+    // sync sec-btn
+    secBtns.forEach(b => {
+      if (b.getAttribute('onclick').includes("'" + id + "'")) {
+        b.classList.add('active');
+        b.querySelector('.sec-arr').textContent = '↑';
+      }
+    });
+    // sync nav-btn
+    navBtns.forEach(b => {
+      if (b.getAttribute('onclick').includes("'" + id + "'")) {
+        b.classList.add('active');
+      }
+    });
+
+    setTimeout(() => panel.scrollIntoView({behavior:'smooth', block:'start'}), 50);
+  }
+}
+</script>
